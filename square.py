@@ -26,7 +26,7 @@ def perimeter(a):
         4 * a
 
     Пример вызова:
-        >>>area(5)
+        >>>perimeter(5)
         20
     '''
     return 4 * a
