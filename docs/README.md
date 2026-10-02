@@ -152,6 +152,9 @@ print(perimeter(5, 6))
 ## История изменения проекта
 
 ```
+ca81406 (HEAD -> main) Add rectangle.py and triangle.py. Update README.md 
+457e974 Complited
+6037b68 Add README.md_
 b41ce0e Add more __doc__
 919e1b3 Add __doc__
 d078c8d (origin/main, origin/HEAD) L-03: Docs added
