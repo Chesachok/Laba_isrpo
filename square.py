@@ -9,8 +9,8 @@ def area(a):
         a * a
 
     Пример вызова:
-            >>>area(5)
-            25
+        >>>area(5)
+        25
     '''
     return a * a
 
