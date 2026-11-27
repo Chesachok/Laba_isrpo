@@ -22,6 +22,22 @@ class CircleTestCase(unittest.TestCase):
     def test_perimeter_fractional_radius(self):
         self.assertAlmostEqual(circle.perimeter(2.5), 2 * math.pi * 2.5)
 
+    def test_area_negative_radius_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            circle.area(-5)
+
+    def test_perimeter_negative_radius_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            circle.perimeter(-5)
+
+    def test_area_string_input_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            circle.area("abc")
+
+    def test_perimeter_string_input_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            circle.perimeter("abc")
+
 
 if __name__ == "__main__":
     unittest.main()
