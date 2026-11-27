@@ -32,10 +32,10 @@ class SquareTestCase(unittest.TestCase):
     def test_area_string_input_raises_type_error(self):
         with self.assertRaises(TypeError):
             square.area("abc")
-
-    def test_perimeter_string_input_characterizes_repetition(self):
-        # Characterization of current behavior; likely unintended for geometry.
-        self.assertEqual(square.perimeter("x"), "xxxx")
+            
+    def test_perimeter_string_input_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            square.perimeter("abc")
 
 
 if __name__ == "__main__":

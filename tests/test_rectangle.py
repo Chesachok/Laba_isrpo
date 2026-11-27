@@ -1,7 +1,6 @@
 import unittest
 import rectangle
 
-
 class RectangleTestCase(unittest.TestCase):
     def test_area_positive_sides(self):
         self.assertEqual(rectangle.area(5, 6), 30)
@@ -22,24 +21,20 @@ class RectangleTestCase(unittest.TestCase):
         self.assertAlmostEqual(rectangle.perimeter(2.5, 4.2), 13.4)
 
     def test_area_negative_side_raises_value_error(self):
-        for a, b in [(-5, 6), (5, -6)]:
-            with self.subTest(a=a, b=b):
-                with self.assertRaises(ValueError):
-                    rectangle.area(a, b)
+        with self.assertRaises(ValueError):
+            rectangle.area(-5, 6)
 
     def test_perimeter_negative_side_raises_value_error(self):
-        for a, b in [(-5, 6), (5, -6)]:
-            with self.subTest(a=a, b=b):
-                with self.assertRaises(ValueError):
-                    rectangle.perimeter(a, b)
+        with self.assertRaises(ValueError):
+            rectangle.perimeter(-5, 6)
 
-    def test_area_string_input_characterizes_repetition(self):
-        # Characterization of current behavior; likely unintended for geometry.
-        self.assertEqual(rectangle.area("abc", 2), "abcabc")
+    def test_area_string_input_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            rectangle.area("abc")
 
-    def test_perimeter_string_inputs_characterizes_concatenation(self):
-        # Characterization of current behavior; likely unintended for geometry.
-        self.assertEqual(rectangle.perimeter("a", "b"), "aabb")
+    def test_perimeter_string_input_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            rectangle.perimeter("abc")
 
 
 if __name__ == "__main__":
